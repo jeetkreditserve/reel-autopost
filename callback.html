@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Reel Autopost – sign-in received</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:3rem auto;padding:0 1rem;line-height:1.6;color:#222}button{font-size:1rem;padding:.5rem 1rem}</style></head>
+<body>
+<h1>Sign-in received</h1>
+<p id="msg">Click the button, then paste into the terminal prompt that is waiting for it (Ctrl+Shift+V). Then close this tab.</p>
+<button id="copy">Copy sign-in response</button>
+<p id="done"></p>
+<script>
+var u = location.href;
+if (!/[?&](code|error)=/.test(u)) { document.getElementById('msg').textContent = 'No sign-in response on this page.'; document.getElementById('copy').hidden = true; }
+document.getElementById('copy').onclick = function () {
+  navigator.clipboard.writeText(u).then(function () { document.getElementById('done').textContent = 'Copied.'; });
+};
+history.replaceState(null, '', location.pathname);  // keep the code out of history
+</script>
+</body></html>
